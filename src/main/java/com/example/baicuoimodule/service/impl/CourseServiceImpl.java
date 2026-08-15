@@ -209,6 +209,10 @@ public class CourseServiceImpl implements CourseService {
     public void deleteCourses(Integer id) {
         Course course = courseRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy course với id = "+id));
 
+       if (enrollmentRepository.existsByCourse_Id(course.getId())){
+           throw new ConflictException("Không thể xóa khóa học khi có học sinh đăng ký ");
+       }
+
         courseRepository.delete(course);
     }
 

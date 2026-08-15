@@ -37,4 +37,7 @@ WHERE e.course.teacher.id = :teacherId
     long countByCourse_Id(Integer courseId);
 
     boolean existsByStudent_IdAndCourse_IdAndStatus(Integer studentId, Integer courseId, EnrollmentStatus status);
+
+    boolean existsByCourse_Id(Integer courseId);
+
 }
